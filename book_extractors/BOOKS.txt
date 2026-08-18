@@ -1,0 +1,39 @@
+# Canonical corpus manifest — one book stem per line (maps to db/<stem>.db).
+#
+# The pipeline drivers (policies/run_grounding.py, policies/run_dedup.py) read
+# ONLY these. It is an allowlist, not a db/*.db glob: stray files — master
+# backups, papers.db, embeddings.db — can never be swept into a pass again.
+#
+# Adding a book: append its stem here as the final step of ADDING_A_BOOK.md.
+# Not books (deliberately absent): master, papers, embeddings — derived caches
+# or separate corpora, each driven by its own pipeline.
+#
+# ORDER MATTERS: run_dedup.py folds books in this order. The first book to name
+# a concept mints its canonical id and owns its label/gloss/source_book; later
+# books append as members. Put subject-authoritative books first; survey and
+# history books (computinghistory) last, so a history anecdote never becomes
+# the canonical gloss of a technical concept.
+#
+# '#' begins a comment; blank lines are ignored.
+
+allstatistics
+axler
+pinter
+clrs4
+dbconcepts
+ddia
+graphtheory
+architecture5
+osconcepts
+sedgewick4
+sipser
+smart_crypto
+tapl
+kurose
+wang_netsec
+infotheory
+proofs
+discretemath
+slp3
+irbook
+computinghistory
